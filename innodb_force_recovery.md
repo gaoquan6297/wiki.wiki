@@ -1,4 +1,4 @@
-# # 说明
+# 说明
 ```
 为了检查数据库页面损坏，可以使用 SELECT ... INTO OUTFILE进行验证，通常情况下，通过这种方式恢复的数据是完整的，严重损坏的情况下，可能会导致SELECT * FROM tbl_name 或者innodb后台线程操作崩溃或者中断，甚至可能会导致innodb前滚恢复崩溃。在这种情况下，可以使用 innodb_force_recovery选项强制innodb存储引擎在启动时阻止后台操作运行，从而能够dump相关的表，使用方式为在配置文件[mysqld]下增加innodb_force_recovery=1
 ```
